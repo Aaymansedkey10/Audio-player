@@ -1,0 +1,4 @@
+1. generate the audio and see the methods and properities
+2. generate the card which will see the custom audio
+3. select the buttons and ranges which will use it.
+4. start in add the data.

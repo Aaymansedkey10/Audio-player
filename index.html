@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Audio Player</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+        integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+
+    <div class="container-fluid">
+        <div class="row justify-content-center align-items-center w-100 gap-3 gap-md-0"
+            style="min-height: 100vh;  background-color: #000;">
+            <audio src="" id="audio"></audio>
+            <div class="col-12 col-md-6 mt-4 mt-lg-0">
+                <div class="list-group">
+                </div>
+            </div>
+            <div class="col-12 col-md-4 col-lg-3 mb-4 mb-md-0">
+                <div class="card mx-auto">
+                    <div class="card-top">
+                        <img src="data/images/elgendy.jpg" class="card-img-top img-fluid" id="reader-image" alt="title">
+                        <h5 class="card-title text-center" id="reader-name" aria-label="reader"></h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="d-flex align-content-center justify-content-center gap-3 mb-3">
+                            <span id="currnt-time" aria-label="current time" role="status" aria-live="polite"></span>
+                            <input type="range" name="duration" id="duration" class="form-range duration-input"
+                                value="0" min="0" max="100" value="0">
+                            <span id="total-time" aria-label="total time" role="status" aria-live="polite"></span>
+                        </div>
+                        <div class="d-flex align-content-center justify-content-center gap-1">
+                            <input type="range" name="range-volume" id="range-volume" class="form-range p-0 m-0 "
+                                min="0" max="100" value="0" step="0.001">
+
+                            <button class="btn m-0 p-0 audio-btn" id="muted-btn" aria-label="volume">
+                                <i class="fa-solid fa-volume-high"></i>
+                            </button>
+                        </div>
+                        <div class="btns-control-container d-flex align-items-center justify-content-around w-100 mt-3"
+                            id="btns-control-container">
+                            <button class="btn fs-5 audio-btn" id="backword-btn" aria-label="backword audio">
+                                <i class="fa-solid fa-backward"></i>
+                            </button>
+                            <button class="btn fs-5 audio-btn" id="play-btn" aria-label="paly or pause">
+                                <i class="fa-solid fa-play"></i>
+                            </button>
+                            <div class="drop-down">
+                                <button class="btn fs-5  dropdown-toggle speed-btn" id="speed-btn" aria-label="speed"
+                                    data-bs-toggle="dropdown">
+                                    <!-- <i class="fa-solid fa-gauge-simple"></i> -->
+
+                                </button>
+                                <ul class="dropdown-menu">
+                                    <li class="dropdown-item" onclick="changeAudioSpeed(0.5)">0.5</li>
+                                    <li class="dropdown-item" onclick="changeAudioSpeed(1)">1</li>
+                                    <li class="dropdown-item" onclick="changeAudioSpeed(1.25)">1.25</li>
+                                    <li class="dropdown-item" onclick="changeAudioSpeed(1.5)">1.5</li>
+                                    <li class="dropdown-item" onclick="changeAudioSpeed(1.75)">1.75</li>
+                                    <li class="dropdown-item" onclick="changeAudioSpeed(2)">2</li>
+                                    <li class="dropdown-item" onclick="changeAudioSpeed(2.25)">2.25</li>
+                                    <li class="dropdown-item" onclick="changeAudioSpeed(2.5)">2.5</li>
+                                    <li class="dropdown-item" onclick="changeAudioSpeed(2.75)">2.75</li>
+                                    <li class="dropdown-item" onclick="changeAudioSpeed(3)">3</li>
+                                </ul>
+                            </div>
+                            <button class="btn fs-5 audio-btn" id="forward-btn" aria-label="forward audio">
+                                <i class="fa-solid fa-forward"></i>
+                            </button>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
+    <script src="js/main.js"></script>
+</body>
+
+</html>
